@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="da">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Multimediedesign i Slagelse | Zealand</title>
     <meta name="description" content="Se, hvad du kan skabe med design, video og kode på multimediedesigneruddannelsen hos Zealand i Slagelse, og gå på opdagelse i jobmulighederne.">
+    <link rel="icon" type="image/jpeg" href="images/zealand_logo.jpg">
     <link rel="stylesheet" href="style.css">
     <script src="navigation.js" defer></script>
     <script type="application/ld+json">
@@ -51,7 +52,7 @@
             <a href="#uddannelsen" aria-current="location">Uddannelsen</a>
             <a href="#studielivet">Studielivet</a>
             <a href="#muligheder">Dine muligheder</a>
-            <a href="https://www.zealand.dk/ansoeg/">Søg ind</a>
+            <a href="https://app.nemstudie.dk/soeg-uddannelse?preselected=ordinaer-uddannelse&amp;soegfelt=Zealand%20Zealand">Søg ind</a>
         </nav>
     </header>
 
@@ -64,8 +65,14 @@
                     <a class="button" href="#uddannelsen">Se hvad du kommer til at lave</a>
                 </div>
                 <div class="hero-media">
-                    <img class="hero-portrait" src="images/studerende.webp" width="704" height="1056" alt="En ung person står med en bærbar computer under armen" fetchpriority="high">
-                    <img class="hero-group" src="images/studerende-sammen.webp" width="754" height="630" alt="To unge arbejder sammen ved en bærbar computer">
+                    <img class="hero-portrait" src="images/studerende.webp"
+                        srcset="images/studerende-352.webp 352w, images/studerende.webp 704w"
+                        sizes="(max-width: 760px) 46vw, min(32vw, 524px)"
+                        width="704" height="1056" alt="En ung person står med en bærbar computer under armen" fetchpriority="high">
+                    <img class="hero-group" src="images/studerende-sammen.webp"
+                        srcset="images/studerende-sammen-377.webp 377w, images/studerende-sammen.webp 754w"
+                        sizes="(max-width: 760px) 36vw, min(26.2vw, 430px)"
+                        width="754" height="630" alt="To unge arbejder sammen ved en bærbar computer">
                     <span class="blue-shape" aria-hidden="true">
                         <img src="images/figma/hero-blaa.svg" alt="">
                         <img src="images/figma/hero-blaa-stor-prik.svg" alt="">
@@ -92,13 +99,12 @@
             <img class="purple-shape" src="images/figma/hero-lilla.svg" alt="">
         </section>
 
-        <section class="subjects" id="uddannelsen" aria-labelledby="fag-titel">
+        <section class="subjects" aria-labelledby="uddannelsen">
             <div class="page-grid">
                 <div class="section-intro">
-                    <h2 class="display-heading" id="fag-titel">Hvad kommer du til at lave?</h2>
+                    <h2 class="display-heading" id="uddannelsen" tabindex="-1">Hvad kommer du til at lave?</h2>
                     <a class="text-link" href="https://www.zealand.dk/fuldtid/multimediedesigner/">
-                        <span>Læs om multimediedesign hos Zealand</span>
-                        <img src="images/figma/pil-zealand.svg" alt="">
+                        Læs om multimediedesign hos <span class="link-end">Zealand <img src="images/figma/pil-zealand.svg" alt=""></span>
                     </a>
                 </div>
             </div>
@@ -106,6 +112,9 @@
                 <article class="subject subject-design">
                     <img class="subject-photo" src="images/figma-design.webp" width="1200" height="800" loading="lazy" alt="En skitse til en webside i et designprogram">
                     <div class="subject-copy">
+                        <svg class="subject-shape" viewBox="104 185 390 185" preserveAspectRatio="none" aria-hidden="true">
+                            <image href="images/figma/designform.svg" width="700.53" height="494.12" transform="rotate(9.03 350.265 247.06) translate(700.53 0) scale(-1 1)"/>
+                        </svg>
                         <h3 class="subheading">Design</h3>
                         <p>Design din idé i designprogrammet Figma, og se hvordan dit design går fra idé til hjemmeside.</p>
                     </div>
@@ -113,6 +122,9 @@
                 <article class="subject subject-some">
                     <img class="subject-photo" src="images/video-editing.webp" width="1200" height="800" loading="lazy" alt="Videoredigering med en skateboardscene og en tidslinje">
                     <div class="subject-copy">
+                        <svg class="subject-shape" viewBox="191 130 460 172" preserveAspectRatio="none" aria-hidden="true">
+                            <image href="images/figma/someform.svg" width="849.939" height="437.673" transform="rotate(-7.7 424.9695 218.8365)"/>
+                        </svg>
                         <h3 class="subheading">SOME</h3>
                         <p>Klip optagelser sammen og lær hvordan du bruger lyd, tempo og effekter til at fortælle en historie.<br>
                             Eller lær hvordan du laver et godt og fangende post på sociale medier.</p>
@@ -121,6 +133,9 @@
                 <article class="subject subject-code">
                     <img class="subject-photo" src="images/html-kode.webp" width="1200" height="800" loading="lazy" alt="HTML-kode til en webside om multimediedesign i Slagelse">
                     <div class="subject-copy">
+                        <svg class="subject-shape" viewBox="104 206 440 174" preserveAspectRatio="none" aria-hidden="true">
+                            <image href="images/figma/kodeform.svg" width="808.084" height="505.027"/>
+                        </svg>
                         <h3 class="subheading">Kodning</h3>
                         <p>Brug kodning til at gøre din hjemmeside til en brugervenlig rejse gennem struktur, layout og sidens funktioner.</p>
                     </div>
@@ -128,6 +143,9 @@
                 <article class="subject subject-web">
                     <img class="subject-photo" src="images/hjemmeside.webp" width="1200" height="800" loading="lazy" alt="Kampagnesiden for multimediedesign i Slagelse vist på en mobiltelefon">
                     <div class="subject-copy">
+                        <svg class="subject-shape" viewBox="203 334 330 127" preserveAspectRatio="none" aria-hidden="true">
+                            <image href="images/figma/hjemmesideform.svg" width="752.635" height="754.907" transform="rotate(138.44 376.3175 377.4535)"/>
+                        </svg>
                         <h3 class="subheading">Hjemmeside</h3>
                         <p>Byg en hjemmeside som fungerer på både mobil, computer og alle de platforme din hjemmeside skal florere på.</p>
                     </div>
@@ -135,36 +153,44 @@
             </div>
         </section>
 
-        <div id="muligheder">
-            <section class="campaign" aria-labelledby="kampagne-titel">
+        <div>
+            <section class="campaign" aria-labelledby="studielivet">
+                <svg class="campaign-dots" viewBox="0 0 170 63" aria-hidden="true">
+                    <circle cx="23" cy="27" r="13"/>
+                    <circle cx="88" cy="39" r="22"/>
+                    <circle cx="150" cy="17" r="13"/>
+                </svg>
                 <div class="campaign-copy">
-                    <h2 class="subheading" id="kampagne-titel">Fra skitse til en færdig hjemmeside</h2>
-                    <p>Se hvordan en skitse udformer sig til et Figma design, hvordan videoer redigeres samt hvordan man ved hjælp af AI og kodning får opbygget en hjemmeside man kan klikke rundt på.</p>
+                    <h2 class="subheading" id="studielivet" tabindex="-1">Fra skitse til en færdig hjemmeside</h2>
+                    <p>Se, hvordan denne kampagneside blev til, fra skitse og design i Figma til en hjemmeside, der fungerer på mobil og desktop.</p>
                 </div>
-                <video class="player campaign-video" controls playsinline preload="none" width="1280" height="720" poster="images/kampagnevideo.webp" aria-label="Kampagnevideo om multimediedesign i Slagelse">
-                    <source src="videos/kampagnevideo.mp4" type="video/mp4">
-                    <a href="videos/kampagnevideo.mp4">Åbn kampagnevideoen</a>
+                <video class="player campaign-video" controls playsinline preload="none" width="1920" height="1080" poster="images/kampagnevideo.webp" aria-label="Kampagnevideo om multimediedesign i Slagelse">
+                    <source src="videos/multimediedesign.mp4" type="video/mp4">
+                    <a href="videos/multimediedesign.mp4">Åbn kampagnevideoen</a>
                 </video>
                 <img class="campaign-shape" src="images/figma/kampagneformer.svg" alt="">
             </section>
 
-            <section class="opportunities" aria-labelledby="muligheder-titel">
+            <section class="opportunities" aria-labelledby="muligheder">
                 <div class="page-grid">
                     <div class="section-intro">
-                        <h2 class="display-heading" id="muligheder-titel">Hvad kan du bagefter?</h2>
+                        <h2 class="display-heading" id="muligheder" tabindex="-1">Hvad kan du bagefter?</h2>
                         <p>Vil du helst designe det folk ser på skærmen, bygge det i kode eller fortælle historier med billeder og video?<br>
                             Gå på opdagelse i jobmulighederne.</p>
                     </div>
                 </div>
                 <div class="opportunities-grid">
                     <div class="job-media">
-                        <iframe class="player youtube" src="https://www.youtube-nocookie.com/embed/Nzv1J6fWEHQ" title="Hvad kan man arbejde med som multimediedesigner og webudvikler? – YouTube" width="560" height="315" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-                        <a class="text-link" href="https://www.ug.dk/videregaaende-uddannelser/erhvervsakademiuddannelser/multimediedesigner">
-                            <span>Se job og videreuddannelse på UddannelsesGuiden</span>
-                            <img src="images/figma/pil-ug.svg" alt="">
+                        <p class="job-intro">Som multimediedesigner kan du fx arbejde som webdesigner, frontendudvikler eller content manager.</p>
+                        <a class="skip-link video-skip" href="#job-og-videreuddannelse">Spring videoen over</a>
+                        <div class="player youtube">
+                            <iframe src="https://www.youtube-nocookie.com/embed/Nzv1J6fWEHQ" title="Hvad kan man arbejde med som multimediedesigner og webudvikler? – YouTube" width="560" height="315" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <a class="text-link" id="job-og-videreuddannelse" href="https://www.ug.dk/videregaaende-uddannelser/erhvervsakademiuddannelser/multimediedesigner">
+                            Se job og videreuddannelse på <span class="link-end">UddannelsesGuiden <img src="images/figma/pil-ug.svg" alt=""></span>
                         </a>
                     </div>
-                    <div class="visit" id="studielivet">
+                    <div class="visit">
                         <h3 class="subheading">Vil du opleve uddannelsen?</h3>
                         <p>Er du nysgerrig på hvordan en studiedag i Slagelse er?</p>
                         <a class="button" href="https://www.zealand.dk/fuldtidsuddannelser-tidligere/studerende-for-en-dag/">Bliv studerende for en dag</a>
