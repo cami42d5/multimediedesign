@@ -108,14 +108,22 @@ button { font: inherit; }
 .button:hover { text-decoration: underline; }
 
 .text-link {
-    gap: 12px;
+    display: inline-block;
     min-height: 28px;
-    text-decoration: none;
+    text-underline-offset: .12em;
 }
 
-.text-link span { text-decoration: underline; }
-.text-link:hover span { text-decoration-thickness: .13em; }
-.text-link img { flex: 0 0 auto; width: clamp(32px, 4.38vw, 63px); height: auto; }
+.text-link:hover { text-decoration-thickness: .13em; }
+.link-end { white-space: nowrap; }
+.text-link img {
+    display: inline-block;
+    width: clamp(24px, 4.38vw, 63px);
+    height: auto;
+    margin-inline-start: .2em;
+    vertical-align: middle;
+}
+
+h2[id] { scroll-margin-block-start: 12px; }
 
 /* Navigation */
 .site-header {
@@ -194,7 +202,8 @@ button { font: inherit; }
 .hero::before {
     position: absolute;
     z-index: -1;
-    inset: -1px auto -1px -1px;
+    inset: 0 auto 0 0;
+    /* Heroens fælles kant afrunder både den grønne og den lilla baggrund. */
     width: 59.1%;
     background: url("images/figma/hero-baggrund.svg") left center / 100% 100% no-repeat;
     content: "";
@@ -243,7 +252,12 @@ button { font: inherit; }
 .purple-shape { width: 10.1%; left: 28.7%; bottom: 13%; transform: rotate(-18.91deg); }
 
 /* Fagkort. Hvert kort vokser med sin tekst, og formerne ligger bag indholdet. */
-.subjects { padding-top: 22px; overflow: clip; }
+.subjects {
+    position: relative;
+    z-index: 1;
+    padding-top: 22px;
+    overflow-x: clip;
+}
 .section-intro { grid-column: 1 / -1; }
 .section-intro .text-link { margin-top: 4px; }
 .section-intro p { margin-top: 14px; max-width: 680px; }
@@ -256,7 +270,6 @@ button { font: inherit; }
     row-gap: clamp(52px, 6.39vw, 92px);
     max-width: 1640px;
     margin: 22px auto 0;
-    padding-bottom: clamp(76px, 7.3vw, 105px);
 }
 
 .subject {
@@ -265,25 +278,28 @@ button { font: inherit; }
     min-width: 0;
 }
 
-.subject::before {
+.subject-shape {
     position: absolute;
     z-index: -1;
-    inset: auto -12% -24% -12%;
-    height: 70%;
-    background: var(--subject-shape) center / 100% 100% no-repeat;
-    content: "";
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
 }
 
-.subject-design { --subject-shape: url("images/figma/designform.svg"); }
-.subject-some { --subject-shape: url("images/figma/someform.svg"); }
-.subject-code { --subject-shape: url("images/figma/kodeform.svg"); }
-.subject-web { --subject-shape: url("images/figma/hjemmesideform.svg"); }
-.subject-design::before { transform: rotate(9.03deg) scaleX(-1); bottom: -16%; }
-.subject-some::before { transform: rotate(-7.7deg); }
-.subject-code::before { inset-inline: -8% -36%; bottom: -25%; height: 86%; }
-.subject-web::before { transform: rotate(138.44deg); inset-inline: -20%; bottom: -39%; height: 114%; }
+/* Reserver plads til den blå forms hale, som rækker lidt ind i næste sektion. */
+.subject-web {
+    display: grid;
+    grid-template-rows: auto 1fr 1.17fr;
+    margin-bottom: -38px;
+}
+
+.subject-web .subject-copy { align-self: start; }
 
 .subject-photo {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: auto;
     aspect-ratio: 602 / 370;
@@ -292,7 +308,7 @@ button { font: inherit; }
     border-radius: var(--rounding);
 }
 
-.subject-copy { position: relative; margin: 20px var(--margin) 0; }
+.subject-copy { position: relative; margin: 14px var(--margin) 0; }
 .subject-copy p { margin-top: 12px; }
 
 /* Videoer og studiebesøg */
@@ -311,6 +327,15 @@ button { font: inherit; }
 }
 
 .campaign-copy { grid-area: 1 / 2; }
+.campaign-dots {
+    position: absolute;
+    top: -24px;
+    right: 4%;
+    width: clamp(94px, 11vw, 170px);
+    fill: #bbd7e4;
+    stroke: var(--plum);
+    pointer-events: none;
+}
 .campaign-copy p { margin-top: clamp(18px, 3.3vw, 48px); }
 .campaign-video { grid-area: 1 / 1; position: relative; z-index: 1; }
 .campaign-shape { position: absolute; right: 4.2%; bottom: -5%; width: 35.4%; transform: rotate(-13.39deg); z-index: -1; }
@@ -325,6 +350,10 @@ button { font: inherit; }
     background: var(--plum);
 }
 
+.youtube { overflow: hidden; }
+.youtube iframe { display: block; width: 100%; height: 100%; border: 0; }
+.youtube:focus-within { outline: 3px solid var(--plum); outline-offset: 4px; }
+
 .opportunities { padding-block: clamp(55px, 5.35vw, 77px) clamp(48px, 5.8vw, 84px); overflow: clip; }
 .opportunities-grid {
     display: grid;
@@ -335,12 +364,30 @@ button { font: inherit; }
 }
 
 .job-media { position: relative; z-index: 1; }
-.job-media .text-link { margin: 18px 0 0 var(--margin); }
+.job-intro { margin: 0 0 16px var(--margin); }
+.job-media .text-link { display: block; margin: 18px 0 0 var(--margin); }
+.video-skip {
+    top: auto;
+    left: var(--margin);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    transform: none;
+}
+
+.video-skip:focus {
+    width: auto;
+    height: auto;
+    padding: .6rem 1rem;
+    clip-path: none;
+}
 .visit { position: relative; isolation: isolate; padding-block: clamp(45px, 7vw, 100px); }
 .visit::before {
     position: absolute;
     z-index: -1;
-    inset: -10% -30% -10% -80%;
+    inset: -18% -30% -10% -80%;
     background: url("images/figma/muligheder.svg") center / 100% 100% no-repeat;
     content: "";
 }
@@ -364,7 +411,7 @@ button { font: inherit; }
 @media (max-width: 1000px) {
     .subject-copy { margin-inline: clamp(22px, 4vw, 55px); }
     .campaign { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5%; padding-inline-end: var(--margin); }
-    .opportunities-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5%; padding-inline-end: var(--margin); }
+    .opportunities-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5%; align-items: end; padding-inline-end: var(--margin); }
 }
 
 @media (max-width: 760px) {
@@ -377,11 +424,12 @@ button { font: inherit; }
     .logo img { margin-top: -8px; }
     .logo span { top: 60px; }
     .menu-button:not([hidden]) { display: inline-flex; }
-    .site-header nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 12px; }
+    .site-header nav { flex-basis: 100%; flex-direction: column; align-items: flex-end; gap: 0; padding-bottom: 12px; }
 
-    .hero::before { width: 100%; inset: -1px 0 auto; height: 100%; background-position: left top; background-size: 75% 100%; }
+    .hero::before { width: 75%; }
     .hero-grid { min-height: auto; }
     .hero-copy { grid-column: 1 / -1; padding-block: 54px 0; }
+    .hero-copy .display-heading { font-size: clamp(1.75rem, 9.2vw, 2.45rem); }
     .hero-copy p { margin-top: 20px; }
     .hero-copy .button { min-width: 0; margin-top: 24px; }
     .hero-media { grid-column: 1 / -1; position: relative; inset: auto; margin-inline: calc(-1 * var(--margin)); aspect-ratio: 1.35; }
@@ -395,20 +443,19 @@ button { font: inherit; }
     .purple-shape { width: 12%; left: 14%; bottom: 19%; }
 
     .subjects { padding-top: 32px; }
-    .subject-grid { grid-template-columns: minmax(0, 1fr); gap: 57px; padding-bottom: 68px; }
+    .subject-grid { grid-template-columns: minmax(0, 1fr); gap: 74px; }
     .subject-copy { margin-inline: var(--margin); }
-    .subject::before { inset-inline: -11%; bottom: -17%; }
-    .subject-web::before { bottom: -27%; height: 86%; }
 
     .campaign, .opportunities-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-inline: var(--margin); }
     .campaign { padding-block: 37px 20px; }
     .campaign-copy, .campaign-video { grid-area: auto; }
     .campaign-shape { position: relative; width: min(60%, 290px); right: auto; bottom: auto; justify-self: end; }
     .opportunities { padding-block: 40px; }
-    .opportunities-grid { margin-top: 24px; }
-    .job-media .text-link { margin-left: 0; }
+    .opportunities-grid { margin-top: 24px; row-gap: 56px; }
+    .job-intro, .job-media .text-link { margin-left: 0; }
+    .video-skip { left: 0; }
     .visit { padding: clamp(30px, 8vw, 52px) 0; }
-    .visit::before { inset: -3% -25% -3% -25%; }
+    .visit::before { inset: -25% -25% -3% -25%; }
     .visit .button { min-width: 0; }
 
     .site-footer { grid-template-columns: 1fr; gap: 12px; padding: 22px var(--margin); }

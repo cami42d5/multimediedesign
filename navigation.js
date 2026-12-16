@@ -10,18 +10,21 @@ function setMenuOpen(open) {
 
 function syncMenu() {
     menuButton.hidden = !mobile.matches;
+    if (mobile.matches && navigation.contains(document.activeElement)) {
+        menuButton.focus();
+    }
     setMenuOpen(false);
 }
 
 function markCurrentLink() {
     const current = window.location.hash;
-    sectionLinks.forEach(link => {
-        if (link.hash === current || (link === sectionLinks[0] && (!current || current === '#top'))) {
-            link.setAttribute('aria-current', 'location');
-        } else {
-            link.removeAttribute('aria-current');
-        }
-    });
+    const active = !current || current === '#top'
+        ? sectionLinks[0]
+        : [...sectionLinks].find(link => link.hash === current);
+    if (!active) return;
+
+    navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    active.setAttribute('aria-current', 'location');
 }
 
 menuButton.addEventListener('click', () => {
@@ -32,9 +35,9 @@ navigation.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || !mobile.matches) return;
     if (link.hash) {
-        const section = document.getElementById(link.hash.slice(1));
-        section.setAttribute('tabindex', '-1');
-        section.focus({ preventScroll: true });
+        document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+    } else {
+        menuButton.focus();
     }
     setMenuOpen(false);
 });
