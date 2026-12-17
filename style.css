@@ -23,6 +23,8 @@
     --rounding: clamp(22px, 3.48vw, 50px);
     --display-size: clamp(36px, 5.21vw, 75px);
     --subheading-size: clamp(30px, 3.82vw, 55px);
+    --header-height: 112px;
+    scroll-padding-block-start: var(--header-height);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -127,12 +129,16 @@ h2[id] { scroll-margin-block-start: 12px; }
 
 /* Navigation */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--gutter);
-    min-height: 112px;
+    min-height: var(--header-height);
     padding-inline: clamp(24px, 4.17vw, 60px) clamp(24px, 2.92vw, 42px);
+    background: var(--paper);
     color: #000;
 }
 
@@ -415,11 +421,11 @@ h2[id] { scroll-margin-block-start: 12px; }
 }
 
 @media (max-width: 760px) {
-    :root { --margin: clamp(20px, 5vw, 38px); --gutter: 16px; }
+    :root { --margin: clamp(20px, 5vw, 38px); --gutter: 16px; --header-height: 86px; }
 
     body { font-size: 1.125rem; }
     .page-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .site-header { flex-wrap: wrap; min-height: 86px; gap: 0 16px; padding-inline: var(--margin); }
+    .site-header { flex-wrap: wrap; gap: 0 16px; padding-inline: var(--margin); }
     .logo { width: 108px; height: 82px; font-size: 1rem; }
     .logo img { margin-top: -8px; }
     .logo span { top: 60px; }
